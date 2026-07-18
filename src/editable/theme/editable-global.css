@@ -12,7 +12,7 @@
   Do not add data fetching, scripts, or route logic here.
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
 
 /* Per-task display + body typefaces (consumed via task-themes.ts). */
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Syne:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap');
@@ -25,12 +25,21 @@ body {
 }
 
 .editable-site-root {
-  /* Yelp-style clean sans, used for both display and body. */
-  --editable-font-display: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  --editable-font-body: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --editable-font-display: 'Instrument Serif', Georgia, serif;
+  --editable-font-body: Arial, Helvetica, sans-serif;
   /* Premium easing curve used across every hover + transition. */
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--editable-font-body);
+}
+
+.editable-site-root .font-condensed { font-family: 'Barlow Condensed', Impact, sans-serif; }
+.editable-site-root .font-mono { font-family: 'DM Mono', ui-monospace, monospace; }
+.editable-site-root .font-serif { font-family: 'Instrument Serif', Georgia, serif; }
+.editable-site-root main { min-width: 0; }
+.editable-site-root img { background-color: #85898b; }
+.editable-site-root main:not([data-plain]) {
+  background-image: linear-gradient(to right, rgba(255,255,255,.09) 1px, transparent 1px);
+  background-size: 25% 100%;
 }
 
 /*
@@ -106,8 +115,8 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--slot4-accent) 45%, transparent);
-  border-radius: 999px;
+  background: #65696b;
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -120,4 +129,12 @@ body {
 
 .article-content a {
   color: var(--slot4-accent-fill);
+}
+
+.article-content p { margin-block: 1.25rem; }
+.article-content h2,
+.article-content h3 { margin-top: 2.5rem; font-family: 'Instrument Serif', Georgia, serif; }
+
+@media (max-width: 640px) {
+  .editable-site-root main:not([data-plain]) { background-size: 50% 100%; }
 }

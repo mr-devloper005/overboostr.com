@@ -32,34 +32,35 @@ export type TaskTheme = {
   radius: string
 }
 
-const YELP_FONT = "'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+const DISPLAY_FONT = "'Instrument Serif', Georgia, serif"
+const BODY_FONT = "Arial, Helvetica, sans-serif"
 
 // Shared Yelp palette — every task inherits this; only kicker/note differ.
 const base = {
   dark: false,
-  fontDisplay: YELP_FONT,
-  fontBody: YELP_FONT,
-  bg: '#ffffff',
-  surface: '#ffffff',
-  raised: '#f7f7f7',
-  text: '#1a1a1a',
-  muted: '#6b6b6b',
-  line: '#e6e6e6',
-  accent: '#d32323',
-  accentSoft: '#fdecec',
-  onAccent: '#ffffff',
-  glow: 'rgba(211,35,35,0.06)',
-  radius: '0.75rem',
+  fontDisplay: DISPLAY_FONT,
+  fontBody: BODY_FONT,
+  bg: '#969a9c',
+  surface: '#a2a5a7',
+  raised: '#898d8f',
+  text: '#ffffff',
+  muted: '#e2e3e2',
+  line: 'rgba(255,255,255,.28)',
+  accent: '#c4ff97',
+  accentSoft: '#697862',
+  onAccent: '#252829',
+  glow: 'rgba(255,255,255,.13)',
+  radius: '0rem',
 } satisfies Omit<TaskTheme, 'kicker' | 'note'>
 
 export const taskThemes: Record<TaskKey, TaskTheme> = {
   article: { ...base, kicker: 'Articles', note: 'In-depth reads, guides and stories worth your time.' },
   listing: { ...base, kicker: 'Businesses', note: 'Find, compare and connect with local businesses.' },
   classified: { ...base, kicker: 'Marketplace', note: 'Fresh offers and listings, ready to act on.' },
-  image: { ...base, kicker: 'Photos', note: 'A visual feed of standout images and galleries.' },
+  image: { ...base, bg: '#8e9294', surface: '#969a9c', kicker: 'Visual index', note: 'A living contact sheet of fresh images, references, and work in progress.' },
   sbm: { ...base, kicker: 'Bookmarks', note: 'Curated resources and links worth saving.' },
   pdf: { ...base, kicker: 'Documents', note: 'Downloadable guides, reports and references.' },
-  profile: { ...base, kicker: 'People', note: 'Discover creators, businesses and profiles.' },
+  profile: { ...base, bg: '#8e9294', surface: '#969a9c', kicker: 'People index', note: 'Independent profiles, distinct practices, and collaborators worth knowing.' },
 }
 
 export function getTaskTheme(task: TaskKey): TaskTheme {
