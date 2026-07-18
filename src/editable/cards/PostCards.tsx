@@ -53,7 +53,8 @@ export function getEditableCategory(post?: SitePost | null) {
 }
 
 export function postHref(task: TaskKey, post: SitePost, route = `/${task}`) {
-  return `${route}/${post.slug}`
+  const key = post.slug || post.id
+  return key ? `${route}/${encodeURIComponent(String(key))}` : route
 }
 
 export function EditorialFeatureCard({ post, href, label = 'Featured read' }: { post: SitePost; href: string; label?: string }) {
